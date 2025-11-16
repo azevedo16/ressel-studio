@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ressel Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.png" alt="Ressel Studio Logo" />
+    <h1>Ressel Studio</h1>
+    <p>O Melhor Guia e Formação de Ressel em Portugal e Europa</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#precos">Preços</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Aprende a Revender com Segurança e Lucro</h2>
+    <p>Acesso a fornecedores, estratégias e ferramentas para escalares o teu negócio.</p>
+  </section>
+
+  <section class="section" id="sobre">
+    <h2>Sobre a Ressel Studio</h2>
+    <div class="card">
+      <p>A Ressel Studio é uma plataforma dedicada à formação e suporte para novos e experientes revendedores. Fornecemos conhecimento, fornecedores verificados, estratégias, documentos e todo o apoio para começares a lucrar.</p>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <h2>O que oferecemos</h2>
+    <div class="card"><strong>📦 Pack Premium de Fornecedores</strong><br />Lista atualizada e exclusiva de fornecedores reais de luxo, atacado e stock.</div>
+    <div class="card"><strong>📘 E-Book Profissional</strong><br />Guia completo com instruções, estratégias, plataformas e métodos.</div>
+    <div class="card"><strong>🎓 Mentoria</strong><br />Acompanhamento e esclarecimento de dúvidas.</div>
+  </section>
+
+  <section class="section" id="precos">
+    <h2>Preços</h2>
+    <div class="pricing">
+      <div class="card">
+        <h3>Starter — €45</h3>
+        <p>Curso + PDFs + Lista de fornecedores</p>
+        <button class="btn" id="checkout-starter">Comprar</button>
+      </div>
+      <div class="card">
+        <h3>Pro — €100</h3>
+        <p>Starter + Discord + Lives mensais + Autenticação</p>
+        <button class="btn" id="checkout-pro">Comprar</button>
+      </div>
+      <div class="card">
+        <h3>Elite — €150</h3>
+        <p>Pro + Revisão de anúncios + Mentoria</p>
+        <button class="btn" id="checkout-elite">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Perguntas Frequentes</h2>
+    <div class="card">
+      <p><strong>Posso pedir reembolso?</strong> Sim, até 30 dias.</p>
+      <p><strong>O curso ensina impostos?</strong> Sim, mas recomendamos consultar um contabilista para casos complexos.</p>
+      <p><strong>Os fornecedores são confiáveis?</strong> Fornecemos métodos de verificação e templates para garantir segurança.</p>
+    </div>
+  </section>
+
+  <section class="section" id="testemunhos">
+    <h2>Testemunhos</h2>
+    <div class="card">"Ressel Studio mudou completamente o meu negócio. Recomendo a todos!" — João M.</div>
+    <div class="card">"Graças às estratégias e fornecedores, consegui escalar em 2 meses." — Mariana P.</div>
+  </section>
+
+  <section class="section" id="contacto">
+    <h2>Contacto</h2>
+    <div class="card">
+      <p>Email: <strong>resselstudio@gmail.com</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Ressel Studio — Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

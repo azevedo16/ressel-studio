@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ressel Studio</title>
+  <style>
+    body {margin:0;font-family: Arial, sans-serif;background:#f5f5f5;color:#333;}
+    header {background:#0a2540;color:#fff;padding:40px 20px;text-align:center;}
+    header img {max-width:150px;margin-bottom:20px;}
+    nav {display:flex;justify-content:center;gap:20px;background:#111;padding:15px 0;}
+    nav a {color:#fff;text-decoration:none;font-weight:bold;transition:color 0.3s;}
+    nav a:hover {color:#ff6b00;}
+    .hero {padding:80px 20px;text-align:center;background:#0a2540;color:#fff;}
+    .hero h2 {font-size:36px;margin-bottom:20px;}
+    .hero p {font-size:18px;}
+    .section {padding:60px 20px;max-width:1000px;margin:auto;}
+    .card {background:#fff;padding:30px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.15);margin-bottom:30px;transition: transform 0.3s;}
+    .card:hover {transform: translateY(-5px);}
+    footer {text-align:center;padding:30px;background:#111;color:#fff;margin-top:40px;}
+    .pricing {display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+    .pricing .card {flex:1 1 250px;}
+    .btn {display:inline-block;padding:12px 20px;border-radius:8px;color:#fff;background:#ff6b00;text-decoration:none;font-weight:bold;transition: background 0.3s;cursor:pointer;}
+    .btn:hover {background:#e55a00;}
+    .testimonial {background:#e0e0e0;padding:20px;margin-bottom:20px;border-radius:12px;}
+    @media(max-width:900px){ .hero h2{font-size:28px;} }
+    @media(max-width:600px){ nav {flex-direction: column; gap:10px;} .pricing{flex-direction:column;}}
+  </style>
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+  <header>
+    <img src="/mnt/data/897e0c1b-a479-48d6-8e57-7a3147af1bd9.png" alt="Ressel Studio Logo" />
+    <h1>Ressel Studio</h1>
+    <p>O Melhor Guia e Formação de Ressel em Portugal e Europa</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#precos">Preços</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Aprende a Revender com Segurança e Lucro</h2>
+    <p>Acesso a fornecedores, estratégias e ferramentas para escalares o teu negócio.</p>
+  </section>
+
+  <section class="section" id="sobre">
+    <h2>Sobre a Ressel Studio</h2>
+    <div class="card">
+      <p>A Ressel Studio é uma plataforma dedicada à formação e suporte para novos e experientes revendedores. Fornecemos conhecimento, fornecedores verificados, estratégias, documentos e todo o apoio para começares a lucrar.</p>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <h2>O que oferecemos</h2>
+    <div class="card"><strong>📦 Pack Premium de Fornecedores</strong><br />Lista atualizada e exclusiva de fornecedores reais de luxo, atacado e stock.</div>
+    <div class="card"><strong>📘 E-Book Profissional</strong><br />Guia completo com instruções, estratégias, plataformas e métodos.</div>
+    <div class="card"><strong>🎓 Mentoria</strong><br />Acompanhamento e esclarecimento de dúvidas.</div>
+  </section>
+
+  <section class="section" id="precos">
+    <h2>Preços</h2>
+    <div class="pricing">
+      <div class="card">
+        <h3>Starter — €45</h3>
+        <p>Curso + PDFs + Lista de fornecedores</p>
+        <button class="btn" id="checkout-starter">Comprar</button>
+      </div>
+      <div class="card">
+        <h3>Pro — €100</h3>
+        <p>Starter + Discord + Lives mensais + Autenticação</p>
+        <button class="btn" id="checkout-pro">Comprar</button>
+      </div>
+      <div class="card">
+        <h3>Elite — €150</h3>
+        <p>Pro + Revisão de anúncios + Mentoria</p>
+        <button class="btn" id="checkout-elite">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Perguntas Frequentes</h2>
+    <div class="card">
+      <p><strong>Posso pedir reembolso?</strong> Sim, até 30 dias.</p>
+      <p><strong>O curso ensina impostos?</strong> Sim, mas recomendamos consultar um contabilista para casos complexos.</p>
+      <p><strong>Os fornecedores são confiáveis?</strong> Fornecemos métodos de verificação e templates para garantir segurança.</p>
+    </div>
+  </section>
+
+  <section class="section" id="testemunhos">
+    <h2>Testemunhos</h2>
+    <div class="card">"Ressel Studio mudou completamente o meu negócio. Recomendo a todos!" — João M.</div>
+    <div class="card">"Graças às estratégias e fornecedores, consegui escalar em 2 meses." — Mariana P.</div>
+  </section>
+
+  <section class="section" id="contacto">
+    <h2>Contacto</h2>
+    <div class="card">
+      <p>Email: <strong>resselstudio@gmail.com</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Ressel Studio — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    var stripe = Stripe('pk_test_XXXXXXXXXXXXXXXXXXXX');
+
+    document.getElementById('checkout-starter').addEventListener('click', function() {
+      stripe.redirectToCheckout({lineItems:[{price:'price_StarterID',quantity:1}],mode:'payment',successUrl:window.location.href,cancelUrl:window.location.href});
+    });
+    document.getElementById('checkout-pro').addEventListener('click', function() {
+      stripe.redirectToCheckout({lineItems:[{price:'price_ProID',quantity:1}],mode:'payment',successUrl:window.location.href,cancelUrl:window.location.href});
+    });
+    document.getElementById('checkout-elite').addEventListener('click', function() {
+      stripe.redirectToCheckout({lineItems:[{price:'price_EliteID',quantity:1}],mode:'payment',successUrl:window.location.href,cancelUrl:window.location.href});
+    });
+  </script>
+</body>
+</html>

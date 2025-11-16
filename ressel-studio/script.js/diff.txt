@@ -1,0 +1,11 @@
+document.getElementById('checkout-starter').addEventListener('click', function() {
+  window.open('https://buy.stripe.com/test_aFa9AS8kN0Va43bghaa3u00', '_blank');
+});
+
+document.getElementById('checkout-pro').addEventListener('click', function() {
+  window.open('https://buy.stripe.com/test_4gM3cu1WpgU8fLT0ica3u01', '_blank');
+});
+
+document.getElementById('checkout-elite').addEventListener('click', function() {
+  window.open('https://buy.stripe.com/test_dRm14mfNf0Va7fn4ysa3u02', '_blank');
+});
